@@ -1,0 +1,38 @@
+name: checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - run: bun install --frozen-lockfile
+      - run: bun run format:check
+      - run: bun run lint
+      - run: bun run test
+      - run: bun run build
+      - name: Include Three.js license
+        run: cp node_modules/three/LICENSE dist/three-LICENSE.txt
+      - uses: actions/upload-pages-artifact@v4
+        if: github.repository == 'chakib-belgaid/borrowed-wings' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !github.event.repository.private
+        with:
+          path: dist
+      - run: bun run portable
+  publish:
+    needs: verify
+    if: github.repository == 'chakib-belgaid/borrowed-wings' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

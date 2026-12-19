@@ -1,0 +1,6 @@
+{
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "formatter": { "indentStyle": "space", "lineWidth": 106 },
+  "files": { "includes": ["src/**", "*.json", "*.ts", "tools/**", "tests/**"] },
+  "linter": { "rules": { "preset": "recommended" } }
+}
