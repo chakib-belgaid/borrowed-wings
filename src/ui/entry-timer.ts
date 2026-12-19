@@ -14,13 +14,12 @@ export class EntryTimer {
   }
 
   get label() {
-    if (this.remaining === undefined) return "";
+    if (!this.remaining) return "";
     const seconds = Math.ceil(this.remaining);
-    if (this.hold) return seconds ? `Paused · ${seconds}s left` : "Paused";
-    return seconds ? `Unfolds in ${seconds}s` : "Finishing narration";
+    return this.hold ? `Paused · ${seconds}s left` : `Unfolds in ${seconds}s`;
   }
 
-  step(book: Book, elapsed: number, touching: boolean, narrating: boolean) {
+  step(book: Book, elapsed: number, touching: boolean) {
     if (!book.browsing || book.index !== book.completed || book.current.time > 0) {
       this.remaining = undefined;
       this.hold = 0;
@@ -38,6 +37,6 @@ export class EntryTimer {
     const paused = Math.min(this.hold, elapsed);
     this.hold -= paused;
     this.remaining = Math.max(0, this.remaining - (elapsed - paused));
-    return this.hold === 0 && this.remaining === 0 && !narrating;
+    return this.hold === 0 && this.remaining === 0;
   }
 }

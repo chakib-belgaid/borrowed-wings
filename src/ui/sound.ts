@@ -177,10 +177,6 @@ export function audio() {
       }
       if (context.state === "suspended") void context.resume();
     },
-    reading(speaking: boolean) {
-      if (score && context && enabled)
-        score.master.gain.setTargetAtTime(speaking ? 0.22 : 0.63, context.currentTime, 0.075);
-    },
     toggle() {
       enabled = !enabled;
       this.start();

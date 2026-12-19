@@ -1,4 +1,4 @@
-// The same words appear on the book, in the narration and in the film.
+// The book and the film share the same story text.
 export const passages = [
   "I folded a fallen leaf into a fox. “See that lantern?” he said. “It knows the way home.”",
   "The lantern slipped through a gate high above the lilies. Our raft could go no higher.",

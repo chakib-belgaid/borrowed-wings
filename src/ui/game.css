@@ -633,26 +633,6 @@ dt {
     0 2px 6px #071619,
     0 1px 5px #071619;
 }
-#listen {
-  z-index: 3;
-  position: absolute;
-  top: max(2.6dvh, env(safe-area-inset-top));
-  left: max(2vw, env(safe-area-inset-left));
-  padding: 0 15px;
-  min-height: 42px;
-  color: var(--rice);
-  font: clamp(15px, 1.3vw, 20px) var(--serif);
-  border: 1px solid #ffdf9155;
-  background: #102529dd;
-  border-radius: 24px;
-}
-#listen[aria-pressed="true"] {
-  color: var(--gold);
-  border-color: #ffdf91;
-}
-#listen:disabled {
-  opacity: 0.68;
-}
 #bookactions {
   display: flex;
   align-items: center;
@@ -735,12 +715,6 @@ button#atlas[title] svg {
     max-width: 90vw;
     line-height: 1.24;
   }
-  #listen {
-    top: max(12px, env(safe-area-inset-top));
-    left: 12px;
-    min-height: 39px;
-    padding: 0 11px;
-  }
   #kicker {
     letter-spacing: 0.13em;
   }
@@ -807,14 +781,6 @@ button#atlas[title] svg {
     font-size: clamp(14px, 4.24dvh, 21px);
     max-width: 57vw;
     margin: 0.09em auto 0;
-  }
-  #listen {
-    min-height: 34px;
-    top: 8px;
-    left: 8px;
-    padding: 0 9px;
-    font-size: 14px;
-    gap: 6px;
   }
   #enter {
     min-height: 36px;

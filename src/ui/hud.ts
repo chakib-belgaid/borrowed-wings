@@ -16,7 +16,6 @@ export function createHud(host: HTMLElement) {
     `
  <div id="overlay" hidden>
    <button id="open" class="primary" hidden>Open book <kbd>Space</kbd></button>
-   <button id="listen" aria-pressed="false" hidden>${icon('<path d="M3 11v3m4-8v13m5-16v18m5-14v10m4-7v4"/>')}<span>Read aloud</span></button>
    <section id="library" hidden>
      <header><h2 id="kicker"></h2><p id="passage" aria-live="polite"></p></header>
      <div id="bookactions">

@@ -6,7 +6,7 @@ function open(completed = 0) {
   const b = new Book(completed);
   const timer = new EntryTimer();
   b.open();
-  const step = (dt: number, touching = false, speaking = false) => timer.step(b, dt, touching, speaking);
+  const step = (dt: number, touching = false) => timer.step(b, dt, touching);
   expect(step(30)).toBeFalse();
   expect(timer.label).toBe("");
   b.step(2.2);
@@ -35,15 +35,12 @@ test("a held touch freezes the clock until two seconds after release", () => {
   expect(step(2.25)).toBeFalse();
   expect(step(0.25)).toBeTrue();
 });
-test("a long reading can finish even after the clock runs out", () => {
+test("the first frame past eight seconds clears the countdown and enters immediately", () => {
   const { timer, step } = open();
-  expect(step(8.5, false, true)).toBeFalse();
-  expect(timer.label).toBe("Finishing narration");
-  expect(step(4, false, true)).toBeFalse();
-  expect(step(0)).toBeFalse();
-  timer.activity();
-  expect(step(1)).toBeFalse();
-  expect(step(1)).toBeTrue();
+  expect(step(7.875)).toBeFalse();
+  expect(timer.label).toBe("Unfolds in 1s");
+  expect(step(0.25)).toBeTrue();
+  expect(timer.label).toBe("");
 });
 test("only the next unread illustration starts a timer and leaving it cancels that timer", () => {
   for (const n of [1, 2, 3]) {

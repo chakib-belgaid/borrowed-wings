@@ -3,8 +3,6 @@ import { makeStage } from "./render/stage";
 import { Valley, type Steering, clamp, NEAR, LANE } from "./simulation/valley";
 import { createHud } from "./ui/hud";
 import { EntryTimer } from "./ui/entry-timer";
-import { reader } from "./ui/reader";
-import { passages } from "./ui/story";
 import { audio } from "./ui/sound";
 import "./ui/game.css";
 
@@ -20,7 +18,6 @@ async function init() {
   const ui = createHud(host);
   const view = await makeStage(canvas);
   const sound = audio();
-  const narration = reader(ui.get<HTMLButtonElement>("listen"), sound.reading);
   const entry = new EntryTimer();
   const contacts = new Set<number>();
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -111,7 +108,6 @@ async function init() {
       ui.overlay.hidden = false;
     }
     ui.paint(book, marks.focus, orbit.moved, orbit.yaw - compass(), entry.label);
-    narration.page(book.atEnd ? passages[3] : book.browsing ? passages[book.index] : "");
     Object.assign(canvas.dataset, {
       chapter: String(book.index + 1),
       stage: q.stage,
@@ -191,7 +187,7 @@ async function init() {
         orbit.reset();
       }
       const readingTime = hidden || !document.hasFocus() ? 0 : elapsed;
-      if (entry.step(book, readingTime, contacts.size > 0, narration.speaking)) overview();
+      if (entry.step(book, readingTime, contacts.size > 0)) overview();
       sound.tick();
       paint();
     }
@@ -206,7 +202,6 @@ async function init() {
     target = undefined;
   }
   function pause(value: boolean) {
-    if (value) narration.stop();
     paused = value;
     resetInput();
     if (value && !ui.menu.open) ui.menu.showModal();
@@ -279,7 +274,6 @@ async function init() {
   }
   function mute() {
     sound.toggle();
-    if (!sound.enabled) narration.mute();
     ui.sound(sound.enabled);
   }
   const click = (id: string, fn: () => void) => {
@@ -317,11 +311,6 @@ async function init() {
   click("pause", () => pause(true));
   click("resume", () => pause(false));
   click("audio", mute);
-  click("listen", () => {
-    if (!sound.enabled) mute();
-    narration.toggle();
-  });
-  window.addEventListener("pagehide", narration.stop);
   click("center", () => orbit.reset());
   function locate() {
     orbit.yaw = compass();
@@ -354,10 +343,7 @@ async function init() {
   });
   document.addEventListener("visibilitychange", () => {
     resetInput();
-    if (document.hidden) {
-      contacts.clear();
-      narration.stop();
-    }
+    if (document.hidden) contacts.clear();
     sound.pause(document.hidden || paused);
     then = performance.now();
   });
